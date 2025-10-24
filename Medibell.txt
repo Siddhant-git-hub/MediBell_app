@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medibell - Pill & Document Reminder</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #e0f2fe; }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-thumb { background: #3b82f6; border-radius: 10px; }
+        ::-webkit-scrollbar-track { background: #bfdbfe; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fadeIn { animation: fadeIn 0.5s ease-out forwards; }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+        .animate-shake { animation: shake 0.5s ease-in-out; }
+
+        .card-pattern-1 { background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2390cdf4' fill-opacity='0.2'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm10 10v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm10 10v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM6 34v-4h-2v4H0v2h4v4h2v-4h4v-2H6zm0 0v-4h-2v4H0v2h4v4h2v-4h4v-2H6zm10 10v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm-10 10v-4h-2v4H0v2h4v4h2v-4h4v-2H6zM16 4v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM26 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM36 4v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm10 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm10 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM6 4v-4h-2v4H0v2h4v4h2v-4h4v-2H6zm0 0v-4h-2v4H0v2h4v4h2v-4h4v-2H6zM46 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM16 14v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM26 10v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM6 14v-4h-2v4H0v2h4v4h2v-4h4v-2H6zM6 14v-4h-2v4H0v2h4v4h2v-4h4v-2H6zM36 14v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM46 14v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM56 10v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM26 20v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM36 24v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM16 24v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM6 24v-4h-2v4H0v2h4v4h2v-4h4v-2H6zM6 24v-4h-2v4H0v2h4v4h2v-4h4v-2H6zM46 24v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM26 30v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM16 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM56 20v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM6 44v-4h-2v4H0v2h4v4h2v-4h4v-2H6zm0 0v-4h-2v4H0v2h4v4h2v-4h4v-2H6zM46 44v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM16 44v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM26 40v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM36 44v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM56 30v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM16 54v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM46 54v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM26 50v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM36 54v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM56 40v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4z'/%3E%3C/g%3E%3C/g%3E%3C/svg>"); }
+        .card-pattern-2 { background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23a78bfa' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm10 10v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm10 10v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM6 34v-4h-2v4H0v2h4v4h2v-4h4v-2H6zm0 0v-4h-2v4H0v2h4v4h2v-4h4v-2H6zm10 10v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm-10 10v-4h-2v4H0v2h4v4h2v-4h4v-2H6zM16 4v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM26 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM36 4v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm10 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm10 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM6 4v-4h-2v4H0v2h4v4h2v-4h4v-2H6zm0 0v-4h-2v4H0v2h4v4h2v-4h4v-2H6zM46 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM16 14v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM26 10v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM6 14v-4h-2v4H0v2h4v4h2v-4h4v-2H6zM6 14v-4h-2v4H0v2h4v4h2v-4h4v-2H6zM36 14v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM46 14v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM56 10v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM26 20v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM36 24v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM16 24v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM6 24v-4h-2v4H0v2h4v4h2v-4h4v-2H6zM6 24v-4h-2v4H0v2h4v4h2v-4h4v-2H6zM46 24v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM26 30v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM16 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM56 20v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM6 44v-4h-2v4H0v2h4v4h2v-4h4v-2H6zm0 0v-4h-2v4H0v2h4v4h2v-4h4v-2H6zM46 44v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM16 44v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM26 40v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM36 44v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM56 30v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM16 54v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM46 54v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM26 50v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM36 54v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM56 40v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4z'/%3E%3C/g%3E%3C/g%3E%3C/svg>"); background-size: 60px 60px; }
+        .card-pattern-3 { background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%236ee7b7' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm10 10v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm10 10v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM6 34v-4h-2v4H0v2h4v4h2v-4h4v-2H6zm0 0v-4h-2v4H0v2h4v4h2v-4h4v-2H6zm10 10v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm-10 10v-4h-2v4H0v2h4v4h2v-4h4v-2H6zM16 4v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM26 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM36 4v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm10 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm10 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM6 4v-4h-2v4H0v2h4v4h2v-4h4v-2H6zm0 0v-4h-2v4H0v2h4v4h2v-4h4v-2H6zM46 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM16 14v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM26 10v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM6 14v-4h-2v4H0v2h4v4h2v-4h4v-2H6zM6 14v-4h-2v4H0v2h4v4h2v-4h4v-2H6zM36 14v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM46 14v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM56 10v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM26 20v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM36 24v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM16 24v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM6 24v-4h-2v4H0v2h4v4h2v-4h4v-2H6zM6 24v-4h-2v4H0v2h4v4h2v-4h4v-2H6zM46 24v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM26 30v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM16 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM56 20v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM6 44v-4h-2v4H0v2h4v4h2v-4h4v-2H6zm0 0v-4h-2v4H0v2h4v4h2v-4h4v-2H6zM46 44v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM16 44v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM26 40v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM36 44v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM56 30v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM16 54v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM46 54v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM26 50v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM36 54v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM56 40v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 0v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4z'/%3E%3C/g%3E%3C/g%3E%3C/svg>"); background-size: 60px 60px; }
+
+
+        .missed-alert-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            background-color: #fee2e2;
+            border-left: 5px solid #ef4444;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            color: #b91c1c;
+            transition: all 0.3s ease-in-out;
+            transform: translateY(10px);
+            opacity: 0;
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+        .missed-alert-item:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transform: translateY(5px);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="app" class="min-h-screen flex flex-col items-center p-4 sm:p-8 bg-gradient-to-br from-blue-100 to-indigo-100">
+
+        <header class="w-full max-w-5xl flex flex-col sm:flex-row justify-between items-center py-5 px-8 bg-white shadow-2xl rounded-xl mb-10 transform hover:scale-105 transition-all duration-300 animate-fadeIn">
+            <div class="flex items-center space-x-4 mb-4 sm:mb-0">
+
+                <svg class="w-12 h-12 text-blue-600 transform hover:rotate-6 transition-transform duration-300" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="30" y="10" width="40" height="80" rx="20" fill="url(#pillGradient)"/>
+                    <defs>
+                        <linearGradient id="pillGradient" x1="50" y1="10" x2="50" y2="90" gradientUnits="userSpaceOnUse">
+                            <stop offset="0.5" stop-color="#3B82F6"/>
+                            <stop offset="0.5" stop-color="#FFFFFF"/>
+                        </linearGradient>
+                    </defs>
+
+                    <line x1="30" y1="50" x2="70" y2="50" stroke="#1D4ED8" stroke-width="1"/>
+
+                    <circle cx="43" cy="30" r="4" fill="#1F2937"/>
+                    <circle cx="57" cy="30" r="4" fill="#1F2937"/>
+
+                    <path d="M70 60 L75 65 C80 65, 80 75, 75 75 L70 70" fill="#E5E7EB"/>
+                    <path d="M30 60 L25 65 C20 65, 20 75, 25 75 L30 70" fill="#E5E7EB"/>
+
+                    <g transform="translate(50, 70)">
+                        <rect x="-10" y="-15" width="20" height="2" fill="#374151" rx="1"/>
+                        <rect x="-12" y="-13" width="24" height="10" fill="#1F2937" rx="3"/>
+                        <text x="0" y="-7" font-size="5" fill="#34D399" text-anchor="middle" font-weight="bold">11:32</text>
+                        <rect x="-10" y="-3" width="20" height="2" fill="#374151" rx="1"/>
+                    </g>
+                </svg>
+
+                <h1 class="text-3xl font-bold text-gray-800 tracking-tight">Medibell</h1>
+
+                <span class="text-blue-500 text-lg hidden sm:block">- It's time to be Well</span>
+            </div>
+            <div id="auth-status" class="text-sm text-gray-600 flex items-center space-x-2">
+                <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                <div id="user-display" class="hidden">
+                    <span class="font-semibold text-blue-600">User: </span>
+                    <span id="user-id-text" class="text-indigo-700 font-mono text-xs">Loading...</span>
+                </div>
+                <div id="loading-auth" class="text-gray-500 text-xs italic">Authenticating...</div>
+            </div>
+        </header>
+
+        <main class="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-8 animate-fadeIn">
+
+            <section class="bg-white p-8 shadow-2xl rounded-xl card-pattern-1 relative overflow-hidden group">
+                <div class="absolute inset-0 bg-gradient-to-br from-blue-50 to-indigo-50 opacity-50 group-hover:opacity-75 transition-opacity duration-300 z-0"></div>
+                <div class="relative z-10">
+                    <h2 class="text-2xl font-bold text-gray-800 border-b-2 border-blue-200 pb-4 mb-6 flex items-center">
+                        <svg class="w-8 h-8 mr-3 text-red-500 transform rotate-6 group-hover:rotate-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                        Medication Schedule
+                    </h2>
+
+                    <form id="schedule-form" class="space-y-5 mb-8 p-6 border border-blue-300 rounded-lg bg-blue-50 shadow-inner">
+                        <h3 class="font-semibold text-xl text-blue-700 flex items-center">
+                            <svg class="w-6 h-6 mr-2 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            Set New Reminder
+                        </h3>
+                        <div>
+                            <label for="pillName" class="block text-sm font-medium text-gray-700 mb-1">Pill Name</label>
+                            <input type="text" id="pillName" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-3 border focus:ring-blue-500 focus:border-blue-500 transition duration-150">
+                        </div>
+                        <div>
+                            <label for="reminderTime" class="block text-sm font-medium text-gray-700 mb-1">Time (HH:MM 24h)</label>
+                            <input type="time" id="reminderTime" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-3 border focus:ring-blue-500 focus:border-blue-500 transition duration-150">
+                        </div>
+                        <button type="submit" class="w-full py-3 px-4 border border-transparent rounded-md shadow-lg text-base font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition duration-300 transform hover:scale-105">
+                            <span class="flex items-center justify-center">
+                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                Add Schedule
+                            </span>
+                        </button>
+                    </form>
+
+                    <h3 class="text-xl font-semibold text-gray-800 mt-8 border-t-2 border-gray-200 pt-6 mb-4">
+                        <span class="flex items-center">
+                            <svg class="w-6 h-6 mr-2 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.002 2.002 0 0118 13.011V9a5 5 0 00-10 0v4.011c0 .884-.35 1.712-.98 2.32L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
+                            Your Active Reminders
+                        </span>
+                    </h3>
+                    <div id="schedules-list" class="mt-4 space-y-4 max-h-80 overflow-y-auto pr-2">
+                        <p class="text-gray-500 text-center p-4" id="loading-schedules">Loading schedules...</p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="space-y-8">
+
+                <section class="bg-white p-8 shadow-2xl rounded-xl card-pattern-2 relative overflow-hidden group">
+                    <div class="absolute inset-0 bg-gradient-to-br from-purple-50 to-pink-50 opacity-50 group-hover:opacity-75 transition-opacity duration-300 z-0"></div>
+                    <div class="relative z-10">
+                        <h2 class="text-2xl font-bold text-gray-800 border-b-2 border-purple-200 pb-4 mb-6 flex items-center">
+                            <svg class="w-8 h-8 mr-3 text-yellow-500 animate-shake group-hover:animate-none transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.39 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                            Real-time Notifications
+                        </h2>
+                        <div id="notification-area" class="space-y-4">
+                            <div id="no-missed-pills" class="p-4 text-base text-green-700 bg-green-100 border-l-4 border-green-500 rounded-lg animate-fadeIn">
+                                <span class="flex items-center">
+                                    <svg class="w-6 h-6 mr-2 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                    All clear! No missed medications detected so far.
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="bg-white p-8 shadow-2xl rounded-xl card-pattern-3 relative overflow-hidden group">
+                    <div class="absolute inset-0 bg-gradient-to-br from-green-50 to-blue-50 opacity-50 group-hover:opacity-75 transition-opacity duration-300 z-0"></div>
+                    <div class="relative z-10">
+                        <h2 class="text-2xl font-bold text-gray-800 border-b-2 border-green-200 pb-4 mb-6 flex items-center">
+                            <svg class="w-8 h-8 mr-3 text-green-600 transform group-hover:scale-110 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 19a2 2 0 01-2-2V7a2 2 0 012-2h4l2 2h4a2 2 0 012 2v1M3 19l4.586-4.586a2 2 0 012.828 0L14 16m-4-6l7.414 7.414a2 2 0 010 2.828L21 21"></path></svg>
+                            Secure Document Storage (Google Drive)
+                        </h2>
+                        <p class="text-gray-700 mb-5 leading-relaxed">
+                            This feature enables you to securely upload and store your prescriptions, test reports, and other vital medical documents directly to your own Google Drive.
+                        </p>
+                        <p class="text-sm text-gray-500 mb-6 border-l-4 border-yellow-400 pl-3 py-2 bg-yellow-50 rounded-md">
+                            <strong class="font-medium text-red-500">Note:</strong> Full Google Sign-In and Drive API integration requires a secure OAuth 2.0 flow, which is best implemented in a dedicated server environment. This button provides a mock action.
+                        </p>
+                        <button id="google-drive-button" class="w-full py-3 px-4 border border-transparent rounded-md shadow-lg text-base font-medium text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transition duration-300 transform hover:scale-105">
+                            <span class="flex items-center justify-center">
+                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                                Connect to Google Drive (Mock Action)
+                            </span>
+                        </button>
+                    </div>
+                </section>
+            </div>
+
+        </main>
+    </div>
+
+    <div id="toast-container" class="fixed bottom-4 right-4 space-y-2 z-50"></div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, onSnapshot, collection, query, addDoc, deleteDoc, setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        setLogLevel('Debug');
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = JSON.parse(typeof __firebase_config !== 'undefined' ? __firebase_config : '{}');
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        let app;
+        let db;
+        let auth;
+        let userId = null;
+        let schedulesRef = null;
+        let unsubscribeSnapshot = null;
+        let currentSchedules = [];
+
+        function createToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const colorMap = {
+                success: 'bg-green-500',
+                error: 'bg-red-500',
+                info: 'bg-blue-500',
+                warn: 'bg-yellow-500'
+            };
+            const iconMap = {
+                success: '<svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>',
+                error: '<svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2A9 9 0 111 12a9 9 0 0118 0z"></path></svg>',
+                info: '<svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>',
+                warn: '<svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.39 16c-.77 1.333.192 3 1.732 3z"></path></svg>'
+            };
+
+            const toast = document.createElement('div');
+            toast.className = `p-4 rounded-lg shadow-xl text-white ${colorMap[type]} transition-all duration-300 opacity-0 transform translate-x-full flex items-center`;
+            toast.innerHTML = iconMap[type] + message;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.remove('opacity-0', 'translate-x-full');
+                toast.classList.add('opacity-100', 'translate-x-0');
+            }, 10);
+
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-x-0');
+                toast.classList.add('opacity-0', 'translate-x-full');
+                setTimeout(() => toast.remove(), 300);
+            }, 5000);
+        }
+
+        async function initializeFirebase() {
+            try {
+                if (Object.keys(firebaseConfig).length === 0) {
+                    throw new Error("Firebase configuration is missing.");
+                }
+
+                app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+
+                const loadingAuth = document.getElementById('loading-auth');
+                if (loadingAuth) loadingAuth.classList.remove('hidden');
+
+                if (initialAuthToken) {
+                    await signInWithCustomToken(auth, initialAuthToken);
+                    createToast("Signed in successfully with custom token.", 'success');
+                } else {
+                    await signInAnonymously(auth);
+                    createToast("Signed in anonymously. Data is private.", 'info');
+                }
+
+                onAuthStateChanged(auth, (user) => {
+                    const userDisplay = document.getElementById('user-display');
+                    const userIdText = document.getElementById('user-id-text');
+                    if (loadingAuth) loadingAuth.classList.add('hidden');
+
+                    if (user) {
+                        userId = user.uid;
+                        userIdText.textContent = userId;
+                        userDisplay.classList.remove('hidden');
+
+                        initializeFirestoreListeners(userId);
+                    } else {
+                        userId = null;
+                        userIdText.textContent = 'Not Signed In';
+                        userDisplay.classList.remove('hidden');
+                        if (unsubscribeSnapshot) {
+                            unsubscribeSnapshot();
+                        }
+                        document.getElementById('schedules-list').innerHTML = '<p class="text-gray-500 text-center p-4">Please sign in to manage schedules.</p>';
+                    }
+                });
+
+            } catch (error) {
+                console.error("Firebase initialization failed:", error);
+                createToast(`Auth Error: ${error.message}`, 'error');
+            }
+        }
+
+        function initializeFirestoreListeners(currentUserId) {
+            schedulesRef = collection(db, 'artifacts', appId, 'users', currentUserId, 'medibell_schedules');
+            const q = query(schedulesRef);
+
+            unsubscribeSnapshot = onSnapshot(q, (snapshot) => {
+                const listContainer = document.getElementById('schedules-list');
+                const loadingElement = document.getElementById('loading-schedules');
+                listContainer.innerHTML = '';
+                currentSchedules = [];
+
+                if (loadingElement) {
+                    loadingElement.remove();
+                }
+
+                if (snapshot.empty) {
+                    listContainer.innerHTML = '<p class="text-gray-500 text-center p-4 animate-fadeIn">You have no active medication schedules. Add one above!</p>';
+                    return;
+                }
+
+                snapshot.docs.forEach(docSnapshot => {
+                    const schedule = { id: docSnapshot.id, ...docSnapshot.data() };
+                    currentSchedules.push(schedule);
+
+                    const listItem = document.createElement('div');
+                    listItem.className = 'flex justify-between items-center p-4 bg-blue-50 border border-blue-200 rounded-lg shadow-sm hover:shadow-md transition-all duration-200 transform hover:scale-[1.01] animate-fadeIn';
+                    listItem.innerHTML = `
+                        <div class="flex items-center space-x-3">
+                            <svg class="w-6 h-6 text-blue-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+                            <div>
+                                <p class="font-medium text-gray-800 text-lg">${schedule.pillName}</p>
+                                <p class="text-sm text-blue-600 font-bold">${schedule.reminderTime}</p>
+                            </div>
+                        </div>
+                        <button data-id="${schedule.id}" class="delete-btn text-red-500 hover:text-red-700 p-2 rounded-full transition-colors duration-200 transform hover:scale-110">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3m10 0h-10"></path></svg>
+                        </button>
+                    `;
+                    listContainer.appendChild(listItem);
+                });
+
+                document.querySelectorAll('.delete-btn').forEach(button => {
+                    button.addEventListener('click', handleDeleteSchedule);
+                });
+
+                createToast(`Updated ${currentSchedules.length} schedules.`, 'success');
+            }, (error) => {
+                console.error("Firestore error:", error);
+                createToast("Failed to fetch schedules in real-time.", 'error');
+            });
+        }
+
+        async function handleAddSchedule(event) {
+            event.preventDefault();
+            if (!userId) {
+                createToast("Please wait for authentication to complete.", 'warn');
+                return;
+            }
+
+            const pillNameInput = document.getElementById('pillName');
+            const reminderTimeInput = document.getElementById('reminderTime');
+            const pillName = pillNameInput.value.trim();
+            const reminderTime = reminderTimeInput.value.trim();
+
+            if (!pillName || !reminderTime) {
+                createToast("Both Pill Name and Time are required.", 'warn');
+                return;
+            }
+
+            try {
+                const existing = currentSchedules.find(s => s.reminderTime === reminderTime && s.pillName === pillName);
+                if (existing) {
+                    createToast("This exact schedule already exists.", 'warn');
+                    return;
+                }
+
+                const newSchedule = {
+                    pillName: pillName,
+                    reminderTime: reminderTime,
+                    createdAt: new Date().toISOString()
+                };
+
+                await addDoc(schedulesRef, newSchedule);
+                createToast(`Reminder for ${pillName} at ${reminderTime} set!`, 'success');
+                pillNameInput.value = '';
+                reminderTimeInput.value = '';
+
+            } catch (e) {
+                console.error("Error adding document: ", e);
+                createToast("Failed to save schedule.", 'error');
+            }
+        }
+
+        async function handleDeleteSchedule(event) {
+            const docId = event.currentTarget.getAttribute('data-id');
+            if (!docId) return;
+
+            try {
+                const docRef = doc(schedulesRef, docId);
+                await deleteDoc(docRef);
+                createToast("Schedule deleted.", 'info');
+            } catch (e) {
+                console.error("Error deleting document: ", e);
+                createToast("Failed to delete schedule.", 'error');
+            }
+        }
+
+        let missedPills = {};
+
+        function checkAlarms() {
+            const now = new Date();
+            const currentTime = now.toTimeString().substring(0, 5);
+
+            const notificationArea = document.getElementById('notification-area');
+            const noMissedPills = document.getElementById('no-missed-pills');
+
+            let missedCount = 0;
+
+            notificationArea.querySelectorAll('.missed-alert-item').forEach(el => el.remove());
+
+            currentSchedules.forEach(schedule => {
+                const scheduleTime = schedule.reminderTime;
+
+                if (currentTime === scheduleTime && !missedPills[schedule.id + "_" + currentTime]) {
+                    missedPills[schedule.id + "_" + currentTime] = true;
+
+                    const alertDiv = document.createElement('div');
+                    alertDiv.className = 'missed-alert-item';
+                    alertDiv.innerHTML = `
+                        <svg class="w-7 h-7 mr-3 text-red-600 flex-shrink-0 animate-shake" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <div>
+                            <p class="font-bold text-lg">MISSED PILL ALERT!</p>
+                            <p>It's <span class="font-extrabold text-red-800">${currentTime}</span>. Time to take <span class="font-extrabold text-red-800">${schedule.pillName}</span>.</p>
+                            <p class="text-sm mt-1 text-red-600">Notification sent to patient and guardian (simulated).</p>
+                        </div>
+                    `;
+                    notificationArea.appendChild(alertDiv);
+                    createToast(`ALARM: ${schedule.pillName} at ${currentTime}`, 'error');
+
+                    missedCount++;
+                }
+
+                const scheduleDate = new Date();
+                const [h, m] = scheduleTime.split(':').map(Number);
+                scheduleDate.setHours(h, m, 0, 0);
+
+                if (missedPills[schedule.id + "_" + currentTime] && (now.getTime() - scheduleDate.getTime() > 5 * 60 * 1000) ) {
+                    delete missedPills[schedule.id + "_" + currentTime];
+                }
+            });
+
+            if (missedCount > 0) {
+                 if (noMissedPills) noMissedPills.classList.add('hidden');
+            } else {
+                 if (noMissedPills) noMissedPills.classList.remove('hidden');
+            }
+        }
+
+        window.onload = function () {
+            initializeFirebase();
+            document.getElementById('schedule-form').addEventListener('submit', handleAddSchedule);
+
+            setInterval(checkAlarms, 60000);
+
+            checkAlarms();
+
+            document.getElementById('google-drive-button').addEventListener('click', () => {
+                createToast("Google Drive Connection: In a production environment, you would now be redirected to Google to authorize the Medibell app access to your Drive for document storage.", 'warn');
+            });
+        };
+    </script>
+</body>
+</html>
